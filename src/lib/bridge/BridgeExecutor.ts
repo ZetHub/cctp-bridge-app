@@ -106,6 +106,7 @@ export class BridgeExecutor {
 				const approveTx = await this.sdk.bridge.rawTxBuilder.approve({
 					token: sourceToken,
 					owner: sender,
+					amount: amount.toHuman(),
 				});
 				await this.submit(
 					approveTx,

@@ -11,7 +11,7 @@
     "format": "pnpx @biomejs/biome format --write ./src"
   },
   "dependencies": {
-    "@zethub/bridge": "^1.0.0",
+    "@zethub/bridge": "^2.0.0",
     "@creit.tech/stellar-wallets-kit": "^2.3.0",
     "@lobstrco/signer-extension-api": "^2.0.0",
     "@radix-ui/react-dialog": "^1.1.2",
