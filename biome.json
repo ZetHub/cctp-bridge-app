@@ -1,0 +1,16 @@
+{
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended"
+        }
+    },
+    "formatter": {
+        "formatWithErrors": false,
+        "attributePosition": "auto",
+        "indentStyle": "tab",
+        "indentWidth": 2,
+        "lineWidth": 80,
+        "lineEnding": "lf"
+    }
+}
