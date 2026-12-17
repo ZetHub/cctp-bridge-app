@@ -86,6 +86,7 @@ export class BridgeExecutor {
 			recipient,
 			sender,
 			minFinalityThreshold,
+			memo,
 		} = request;
 		const state: BridgeTransactionState = {
 			status: BridgeStatus.CHECKING_ALLOWANCE,
@@ -133,6 +134,7 @@ export class BridgeExecutor {
 				fromAccountAddress: sender,
 				toAccountAddress: recipient,
 				minFinalityThreshold,
+				memo,
 			});
 			const burnTxHash = await this.submit(
 				burnTx,

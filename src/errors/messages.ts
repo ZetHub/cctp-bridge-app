@@ -10,8 +10,8 @@ export const ErrorMessage: Record<ErrorCode, string> = {
 		"Recipient must be a 0x-prefixed Ethereum-style address (40 hex characters).",
 	RECIPIENT_INVALID_STELLAR:
 		"Recipient must be a Stellar address starting with G (account) or C (contract).",
-	MEMO_INVALID_TEXT: "Memo text must be 28 characters or fewer (ASCII).",
-	MEMO_INVALID_ID: "Memo ID must be an unsigned integer.",
+	MEMO_INVALID_TEXT: "Memo text must be 28 bytes or fewer. Accents and emoji use more than one.",
+	MEMO_INVALID_ID: "Memo ID must be an unsigned 64-bit integer.",
 	MEMO_INVALID_HASH: "Memo hash/return must be 32 bytes (64 hex characters).",
 	SAME_SOURCE_DESTINATION: "Source and destination must be different chains.",
 	MISSING_SOURCE: "Pick a source chain.",

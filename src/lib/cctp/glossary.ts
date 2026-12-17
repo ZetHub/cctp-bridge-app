@@ -38,7 +38,7 @@ export const GLOSSARY = {
 		"The source chain to destination chain pair, including the CCTP domain IDs Circle's contracts use internally.",
 	finality:
 		"Fast Transfer (1000) finalizes in seconds for a small fee. Standard (2000) waits for full source-chain finality, charges no Circle fee. Some source chains only offer Standard.",
-	memo: "Optional metadata attached to the source-chain transaction. Stellar supports text (28 chars max), uint64 id, 32-byte hash, or return.",
+	memo: "Optional metadata attached to the source-chain transaction. Stellar supports text (28 bytes max), uint64 id, 32-byte hash, or return.",
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;
