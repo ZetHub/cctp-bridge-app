@@ -12,6 +12,7 @@ import {
 } from "@/schemas";
 import { type ErrorCode, ErrorMessage } from "@/errors";
 import { FeeMath } from "@zethub/bridge";
+import { effectiveFinality } from "@/lib/cctp/finality";
 import { useNetworks } from "./useNetworks";
 import { useEvmWallet, useStellarWallet } from "./useWallets";
 import { useBalance } from "./useBalance";
@@ -137,7 +138,8 @@ export function useBridgeForm() {
 			: (destinationDefaultAddress ?? "");
 
 	const balance = useBalance(source, sender);
-	const quote = useQuote(source, destination, form.finality);
+	const finality = effectiveFinality(source, form.finality);
+	const quote = useQuote(source, destination, finality);
 
 	const parsedAmount = useMemo(() => {
 		if (!source || !form.amountText) return undefined;
@@ -255,7 +257,7 @@ export function useBridgeForm() {
 			recipient,
 			sender,
 			maxFee,
-			minFinalityThreshold: form.finality,
+			minFinalityThreshold: finality,
 			memo,
 			feeBps,
 		});
@@ -267,7 +269,7 @@ export function useBridgeForm() {
 		recipient,
 		blockingStatus,
 		quote.data,
-		form.finality,
+		finality,
 		memo,
 	]);
 
@@ -284,7 +286,7 @@ export function useBridgeForm() {
 		parsedAmount,
 		balance,
 		quote,
-		finality: form.finality,
+		finality,
 		memoSupported,
 		memoText: form.memoText,
 		memoType: form.memoType,

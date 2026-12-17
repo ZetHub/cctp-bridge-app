@@ -187,7 +187,11 @@ export function BridgeCard() {
 						<Label className="text-xs text-muted-foreground normal-case tracking-normal font-medium">
 							Transfer speed
 						</Label>
-						<FinalityToggle value={form.finality} onChange={form.setFinality} />
+						<FinalityToggle
+							value={form.finality}
+							onChange={form.setFinality}
+							source={form.source}
+						/>
 					</div>
 
 					<Separator />

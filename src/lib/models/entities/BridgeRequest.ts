@@ -1,5 +1,5 @@
 import type { Amount } from "../value-objects/Amount";
-import type { MemoType, Network } from "@zethub/bridge";
+import type { FinalityThreshold, MemoType, Network } from "@zethub/bridge";
 
 export interface BridgeMemo {
 	type: MemoType;
@@ -13,7 +13,7 @@ export interface BridgeRequestProps {
 	readonly recipient: string;
 	readonly sender: string;
 	readonly maxFee: bigint;
-	readonly minFinalityThreshold: number;
+	readonly minFinalityThreshold: FinalityThreshold;
 	readonly memo?: BridgeMemo;
 	readonly feeBps?: number;
 }
@@ -25,7 +25,7 @@ export class BridgeRequest implements BridgeRequestProps {
 	readonly recipient: string;
 	readonly sender: string;
 	readonly maxFee: bigint;
-	readonly minFinalityThreshold: number;
+	readonly minFinalityThreshold: FinalityThreshold;
 	readonly memo?: BridgeMemo;
 	readonly feeBps?: number;
 

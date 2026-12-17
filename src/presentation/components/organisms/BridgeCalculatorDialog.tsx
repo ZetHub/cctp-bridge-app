@@ -22,6 +22,7 @@ import { Amount, BridgeRequest } from "@/lib/models/types";
 import { ChainFamily, FinalityThreshold } from "@zethub/bridge";
 import { GLOSSARY } from "@/lib/cctp/glossary";
 import { FeeMath } from "@zethub/bridge";
+import { effectiveFinality } from "@/lib/cctp/finality";
 import type { PriceSymbol } from "@/lib/prices/CoingeckoPriceService";
 import { useNetworks } from "../../hooks/useNetworks";
 import { useQuote } from "../../hooks/useQuote";
@@ -59,12 +60,13 @@ export function BridgeCalculatorDialog({
 		stellarDefault?.id,
 	);
 	const [amountText, setAmountText] = useState("1");
-	const [finality, setFinality] = useState<FinalityThreshold>(
+	const [chosenFinality, setFinality] = useState<FinalityThreshold>(
 		FinalityThreshold.FAST,
 	);
 
 	const source = networks.find((n) => n.id === sourceId);
 	const destination = networks.find((n) => n.id === destinationId);
+	const finality = effectiveFinality(source, chosenFinality);
 
 	const swap = () => {
 		setSourceId(destinationId);
@@ -257,7 +259,11 @@ export function BridgeCalculatorDialog({
 					<Label className="text-xs text-muted-foreground normal-case tracking-normal font-medium">
 						Transfer speed
 					</Label>
-					<FinalityToggle value={finality} onChange={setFinality} />
+					<FinalityToggle
+						value={finality}
+						onChange={setFinality}
+						source={source}
+					/>
 				</div>
 
 				<Separator />

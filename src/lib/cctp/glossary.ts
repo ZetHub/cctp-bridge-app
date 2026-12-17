@@ -33,11 +33,11 @@ export const GLOSSARY = {
 	networkFee:
 		"Circle's burn fee, charged as a percentage of the amount you're bridging. Quoted in basis points (1 bp = 0.01%). Example: 1 bp on 1 USDC = 0.0001 USDC. Source: Iris /v2/burn/USDC/fees.",
 	estimatedTime:
-		"Approximate end-to-end time at the chosen finality threshold. Fast is seconds, Standard is around 15 min.",
+		"Approximate end-to-end time at the chosen finality threshold. Fast takes seconds. Standard takes from seconds to hours, depending on the source chain.",
 	route:
 		"The source chain to destination chain pair, including the CCTP domain IDs Circle's contracts use internally.",
 	finality:
-		"Fast Transfer (1000) finalizes in seconds for a small fee. Standard (2000) waits for full source-chain finality, charges no Circle fee.",
+		"Fast Transfer (1000) finalizes in seconds for a small fee. Standard (2000) waits for full source-chain finality, charges no Circle fee. Some source chains only offer Standard.",
 	memo: "Optional metadata attached to the source-chain transaction. Stellar supports text (28 chars max), uint64 id, 32-byte hash, or return.",
 } as const;
 

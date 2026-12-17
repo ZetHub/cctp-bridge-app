@@ -79,7 +79,14 @@ export class BridgeExecutor {
 		request: BridgeRequest,
 		onStatus: StatusListener,
 	): Promise<BridgeTransactionState> {
-		const { source, destination, amount, recipient, sender } = request;
+		const {
+			source,
+			destination,
+			amount,
+			recipient,
+			sender,
+			minFinalityThreshold,
+		} = request;
 		const state: BridgeTransactionState = {
 			status: BridgeStatus.CHECKING_ALLOWANCE,
 			startedAt: Date.now(),
@@ -125,6 +132,7 @@ export class BridgeExecutor {
 				amount: amount.toHuman(),
 				fromAccountAddress: sender,
 				toAccountAddress: recipient,
+				minFinalityThreshold,
 			});
 			const burnTxHash = await this.submit(
 				burnTx,
